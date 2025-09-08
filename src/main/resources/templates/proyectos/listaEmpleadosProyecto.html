@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Proyectos</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+</head>
+<body>
+
+<header th:replace="layout/layout :: header"></header>
+
+<div class="container mt-4">
+    <h1>Empleados Asignados al Proyecto: <span th:text="${proyecto.nombre}"></span></h1>
+    <h3>Empleados Asignados</h3>
+    <table class="table">
+        <thead>
+        </thead>
+        <tbody>
+        <tr th:each="empleado : ${empleadosAsignados}">
+            <td th:text="${empleado.nombre}"></td>
+            <td>
+                <form th:action="@{'/proyectos/' + ${proyecto.id} + '/empleados/designar/' + ${empleado.id}}" method="post">
+                    <input type="submit" value="Designar" class="btn btn-danger">
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h3>Empleados No Asignados</h3>
+    <table class="table">
+        <thead>
+        </thead>
+        <tbody>
+        <tr th:each="empleado : ${empleadosNoAsignados}">
+            <td th:text="${empleado.nombre}"></td>
+            <td>
+                <form th:action="@{'/proyectos/' + ${proyecto.id} + '/empleados/asignar/' + ${empleado.id}}" method="post">
+                    <input type="submit" value="Asignar" class="btn btn-success">
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- footer -->
+<footer th:replace="layout/layout :: footer"></footer>
+
+</body>
+</html>

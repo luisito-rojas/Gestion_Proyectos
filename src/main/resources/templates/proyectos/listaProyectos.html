@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Proyectos</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+</head>
+<body>
+
+<header th:replace="layout/layout :: header"></header>
+
+<div class="container mt-4">
+    <h2>Lista de Proyectos</h2>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="proyecto : ${proyectos}">
+            <td th:text="${proyecto.id}"></td>
+            <td th:text="${proyecto.nombre}"></td>
+            <td>
+                <a th:href="@{'/proyectos/' + ${proyecto.id} + '/editar'}" class="btn btn-sm btn-warning">Editar</a>
+                &nbsp;
+                <a th:href="@{'/proyectos/' + ${proyecto.id} + '/eliminar'}" class="btn btn-sm btn-danger">Eliminar</a>
+                &nbsp;
+                <a th:href="@{'/proyectos/' + ${proyecto.id} + '/empleados'}" class="btn btn-sm btn-primary">Ver Empleados</a>
+
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <a href="/proyectos/crear" class="btn btn-primary">Agregar Proyecto</a>
+</div>
+
+
+<!-- footer -->
+<footer th:replace="layout/layout :: footer"></footer>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acerca de la Aplicación - Gestión de Proyectos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<header th:replace="layout/layout :: header"></header>
+
+<!-- Encabezado tipo hero -->
+<section class="bg-success text-light text-center py-5 shadow-sm">
+  <div class="container">
+    <h1 class="display-4 font-weight-bold">Acerca del Proyecto</h1>
+    <p class="lead">Gestión de Proyectos con Spring Boot, MySQL, Bootstrap, Thymeleaf y MyBatis</p>
+  </div>
+</section>
+
+<!-- Contenido principal -->
+<div class="container my-5">
+  <div class="row">
+    <!-- Descripción -->
+    <div class="col-lg-8 mb-4">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <h3 class="text-success mb-3">Descripción del Proyecto</h3>
+          <p>
+            Este sistema de <strong>Gestión de Proyectos</strong> fue desarrollado como un proyecto académico con el objetivo
+            de asignar proyectos a empleados de diferentes departamentos de manera eficiente.
+          </p>
+          <p>
+            La aplicación está construida con tecnologías como <strong>Spring Boot</strong>, <strong>Thymeleaf</strong>,
+            <strong>MySQL</strong>, <strong>Bootstrap 4</strong> y <strong>MyBatis</strong>, ofreciendo una interfaz
+            moderna, intuitiva y fácil de usar.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Autor -->
+    <div class="col-lg-4 mb-4">
+      <div class="card border-0 shadow-sm text-center h-100">
+        <div class="card-body">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+               alt="Autor" class="rounded-circle mb-3" width="100">
+          <h4 class="text-success">Desarrollado por</h4>
+          <p class="font-weight-bold mb-1">I.S.C. Luis Armando Rojas Salazar</p>
+          <p class="mb-1">📧
+            <a href="mailto:luis.torres.rojas.18@gmail.com">luis.torres.rojas.18@gmail.com</a>
+          </p>
+          <p>
+            🌐 <a href="https://github.com/luisito-rojas" target="_blank">GitHub</a> |
+            <a href="https://www.linkedin.com/in/luis-rojas-2aba9018a" target="_blank">LinkedIn</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nota académica -->
+  <div class="alert alert-info text-center shadow-sm mt-4">
+    <strong>Nota:</strong> Este sistema es un proyecto académico y no está destinado a uso comercial.
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-success text-light text-center py-4 mt-5">
+  <div class="container">
+    <p class="mb-1">&copy; 2025 Gestión de Proyectos. Todos los derechos reservados.</p>
+    <p class="mb-0">
+      <a href="/" class="text-light text-decoration-none mr-2">Inicio</a> |
+      <a href="/acerca_de" class="text-light text-decoration-none ml-2">Acerca de</a>
+    </p>
+  </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

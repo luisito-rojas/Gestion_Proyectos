@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+</head>
+<body>
+
+<header th:replace="layout/layout :: header"></header>
+
+
+    <!-- SECCIÓN BIENVENIDA -->
+    <section class="bg-light py-5 text-center">
+        <div class="container">
+            <h1 class="display-4">¡Bienvenido a la Gestion de proyectos!</h1>
+            <p class="lead">Explora nuestros proyectos, empleados y departamentos.</p>
+
+            <div class="container mt-4"  >
+                <div class="row">
+                    <div class="col-md-4" >
+                        <div class="card" >
+                            <div class="card-body" >
+                                <h5 class="card-title" >Departamentos</h5>
+                                <p class="card-text" >Ver y Administrar Departamentos</p>
+                                <a href="/departamentos" class="btn btn-success" > Ir a Departamentos</a>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-4" >
+                        <div class="card" >
+                            <div class="card-body" >
+                                <h5 class="card-title" >Empleados</h5>
+                                <p class="card-text" >Ver y Administrar Empleados</p>
+                                <a href="/empleados" class="btn btn-success" > Ir a Empleados</a>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-4" >
+                        <div class="card" >
+                            <div class="card-body" >
+                                <h5 class="card-title" >Proyectos</h5>
+                                <p class="card-text" >Ver y Administrar  Proyectos</p>
+                                <a href="/proyectos" class="btn btn-success" > Ir a Proyectos</a>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+<footer th:replace="layout/layout :: footer"></footer>
+
+
+</body>
+</html>

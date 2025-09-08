@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Empleado</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+</head>
+<body>
+
+<header th:replace="layout/layout :: header"></header>
+
+<div class="container mt-5">
+    <h2>Formulario Empleado</h2>
+    <!--th:object="${empleado}": model.addAtributte -->
+    <form th:object="${empleado}" th:action="@{/empleados/crear}" method="post">
+        <div class="form-group">
+            <label for="nombre">Nombre : </label>
+            <input type="text" class="form-control" id="nombre" th:field="*{nombre}">
+        </div>
+        <div class="form-group">
+            <label for="apellido">Apellido : </label>
+            <input type="text" class="form-control" id="apellido" th:field="*{apellido}">
+        </div>
+        <div class="form-group">
+            <label for="salario">Salario : </label>
+            <input type="text" class="form-control" id="salario" th:field="*{salario}">
+        </div>
+        <div class="form-group">
+            <label>Departamento : </label>
+            <select name="departamentoId" class="form-control">
+                <option th:each="departamento : ${departamentos}" th:value="${departamento.id}" th:text="${departamento.nombre}"></option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+    </form>
+</div>
+
+<!-- footer -->
+<footer th:replace="layout/layout :: footer"></footer>
+
+</body>
+</html>
